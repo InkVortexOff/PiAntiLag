@@ -1,0 +1,43 @@
+name: PiAntiLag
+version: '${project.version}'
+main: piantilag.f1xal.su.PiAntiLag
+api-version: '26.2'
+depend: [PiLib]
+author: f1xal
+website: https://f1xal.su
+description: Умная очистка сервера от мобов, предметов и small_fireball.
+
+commands:
+  piantilag:
+    description: Управление плагином PiAntiLag
+    usage: /piantilag help
+    aliases: [pal, antilag, pi_al]
+    permission: piantilag.use
+
+softdepend: [PlaceholderAPI]
+
+permissions:
+  piantilag.use:
+    description: Базовый доступ к /piantilag
+    default: op
+  piantilag.clean:
+    description: Ручной запуск очистки
+    default: op
+  piantilag.reload:
+    description: Перезагрузка конфигурации
+    default: op
+  piantilag.stats:
+    description: Просмотр статистики
+    default: op
+  piantilag.toggle:
+    description: Включение и выключение автоочистки
+    default: op
+  piantilag.admin:
+    description: Полный доступ ко всем возможностям
+    default: op
+    children:
+      piantilag.use: true
+      piantilag.clean: true
+      piantilag.reload: true
+      piantilag.stats: true
+      piantilag.toggle: true
